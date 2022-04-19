@@ -1,5 +1,6 @@
 # Architecture
 
+![Electron](https://user-images.githubusercontent.com/33046144/164108329-124108ae-ef9b-4cc5-9db2-e0e5909e6af4.png)
 
 
 # Teckstack
