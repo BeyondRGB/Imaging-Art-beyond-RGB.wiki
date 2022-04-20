@@ -4,7 +4,7 @@ The color managed image is the calibrated image of the artwork. Currently, if a 
 
 Filename: `BeyondRGB_CM_<UNIX timestamp>.tiff`
 
-### TIFF properties:
+### TIFF properties
 | Tag             | Value       |
 |-----------------|-------------|
 | Artist (more info below)| Custom JSON data |
@@ -21,7 +21,8 @@ Filename: `BeyondRGB_CM_<UNIX timestamp>.tiff`
 | Make (if found in RAW) | Camera make |
 | Model  (if found in RAW) | Camera model |
 
-### Artist Tag:
+### Artist Tag
+
 
 
 
