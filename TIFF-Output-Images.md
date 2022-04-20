@@ -24,8 +24,6 @@ The color managed image is the calibrated image of the artwork. The image is a 1
 
 ### Artist Tag
 
-[test](../frontend/index.html)
-
 
 ## Spectral Tiff
 
