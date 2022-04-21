@@ -134,7 +134,7 @@ This format is the transpose of the desired right matrix, and therefore transpos
 | ... |
 ⌊ Ch6 ⌋
 ```
-Since transposing in OpenCV actually copies data, the resulting image matrix needs to be re-transposed (copying all the image data second time) and shaped back to its original dimensions. However, copying all the image data twice can be avoided by using the matrix property: `(MxI)t = It x Mt`. Since we already have the transpose of the right matrix (the reshaped image matrix), transposing the much smaller left matrix, and swapping the left/right order of multiplication will yield a result that does not need to be re-transposed to the correct image matrix format (only reshaping which doesn't copy data).
+Since transposing in OpenCV actually copies data, the resulting image matrix needs to be re-transposed (copying all the image data a second time) and shaped back to its original dimensions. However, copying all the image data twice can be avoided by using the matrix property: `(MxI)t = It x Mt`. Since we already have the transpose of the right matrix (the reshaped image matrix), transposing the much smaller left matrix, and swapping the left/right order of multiplication will yield a result that does not need to be re-transposed to the correct image matrix format (only reshaping which doesn't copy data).
 ```
                                                   ⌈ M_1,1 M_2,1 M_3,1 ⌉
 [ X_pcs Y_pcs Z_pcs ] = [ Ch1 Ch2 Ch3 ... ChN ] X |  ...   ...   ...  |
