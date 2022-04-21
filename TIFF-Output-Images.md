@@ -90,6 +90,12 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
 ```
 {
   "ColorSpace": "<Color space name>",
+  "M_refl_opt": {
+    "cols": <uint>,
+    "rows": <uint>,
+    "cv_type": <uint>,
+    "data": [<float32> array of length (cols x rows)]
+  },
   "M_opt": {
     "cols": <uint>,
     "rows": <uint>,
