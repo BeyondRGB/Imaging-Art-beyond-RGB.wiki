@@ -113,10 +113,20 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
 
 # Matrix operations
 
-All matrices
-
+All matrices stored in the artist tag are formatted such that they should the left matrix in the multiplication. Here is an example of using M_opt (after Ch1 through Ch6 have had the corresponding offsets subtracted):
 ```
-⌈ X ⌉   ⌈ M_1,1 ... M_1,6 ⌉   ⌈ Ch1 ⌉
-| Y | = | M_2,1 ... M_2,6 | X | ... |
-⌊ Z ⌋   ⌊ M_3,1 ... M_3,6 ⌋   ⌊ Ch6 ⌋
+⌈ X_pcs ⌉   ⌈ M_1,1 ... M_1,6 ⌉   ⌈ Ch1 ⌉
+| Y_pcs | = | M_2,1 ... M_2,6 | X | ... |
+⌊ Z_pcs ⌋   ⌊ M_3,1 ... M_3,6 ⌋   ⌊ Ch6 ⌋
+```
+
+However, when the image bitmap is loaded into an OpenCV Mat object with the image's width, height, and channel dimensions, it is not in the correct format needed for the right matrix. The OpenCV image matrix can be converted to the right matrix format using the following:
+```cv::Mat right_matrix = im.reshape(1, im.rows * im.cols).t();```
+Reshaping the matrix header to `channels = 1`, `rows = number of pixels`, and `columns = number of original channels` converts the image matrix to this format (without copying data):
+```[ Ch1 Ch2 Ch3 ... ChN ]```
+This format is the transpose of the desired right matrix, and therefore transposing it gives us the correct format:
+```
+⌈ Ch1 ⌉
+| ... |
+⌊ Ch2 ⌋
 ```
