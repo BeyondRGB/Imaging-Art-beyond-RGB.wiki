@@ -120,8 +120,6 @@ All matrices stored in the artist tag are formatted such that they should the le
 ⌊ Z_pcs ⌋   ⌊ M_3,1 ... M_3,6 ⌋   ⌊ Ch6 ⌋
 ```
 
-
-
 However, when the image bitmap is loaded into an OpenCV Mat object with the image's width, height, and channel dimensions, it is not in the correct format needed for the right matrix. The OpenCV image matrix can be converted to the right matrix format using the following:
 ```
 cv::Mat right_matrix = im.reshape(1, im.rows * im.cols).t();
@@ -135,4 +133,10 @@ This format is the transpose of the desired right matrix, and therefore transpos
 ⌈ Ch1 ⌉
 | ... |
 ⌊ Ch2 ⌋
+```
+Since transposing in OpenCV actually copies data, the resulting image matrix needs to be re-transposed (copying all the image data second time) and shaped back to its original dimensions. However, copy all the image data twice can be avoided by using the matrix property: `(MxI)t = It x Mt`. Since we already have the transpose of the right matrix (the reshaped image matrix), transposing the much smaller left matrix, and swapping the left/right order of multiplication will yield a result that does not need to be re-transposed to the correct image matrix format (only reshaping which doesn't copy data).
+```
+                                                  ⌈ M_1,1 M_2,1 M_3,1 ⌉
+[ X_pcs Y_pcs Z_pcs ] = [ Ch1 Ch2 Ch3 ... ChN ] X |  ...   ...   ...  |
+                                                  ⌊ M_1,6 M_1,6 M_3,6 ⌋   
 ```
