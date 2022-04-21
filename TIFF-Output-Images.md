@@ -113,4 +113,8 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
 
 # Matrix operations
 
-text go here
+```
+⌈X⌉
+|Y|
+⌊Z⌋
+```
