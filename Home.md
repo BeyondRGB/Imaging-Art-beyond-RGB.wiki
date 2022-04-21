@@ -1,7 +1,3 @@
-# Architecture
-
-
-
 # Tech stack
 The technologies selected to build this application were chosen to help facilitate the need of creating a stand alone application. It was known from the beginning that this project would need to include the ability to bundle everything together and provide the end users with a single downloadable installation package as well as be able to handle the processing of multiple large images simultaneously. For a brief moment, python was a consideration, as everyone on our team was familiar with it, but in the end we knew that we wanted a language that would be better suited to design patterns and the speed of a compiled language. What we settled on for our final tech stack includes the following.
 
