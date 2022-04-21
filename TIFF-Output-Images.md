@@ -109,7 +109,6 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
     "data": [<float32> array of length (cols x rows)]
   }
 }
+```
 
-# Matrix operations
-
-
+#Matrix operations
