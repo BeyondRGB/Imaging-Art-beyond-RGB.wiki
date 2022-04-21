@@ -24,6 +24,30 @@ The color managed image is the calibrated image of the artwork. The image is a 1
 
 ### Artist Tag
 
+The JSON data contains three objects:
+- `ColorSpace`: A string of the color space name.
+- `Offset_opt`: A matrix containing the optimized offset values subtracted from each pixel in the preprocessed spectral image.
+- `M_opt`: A matrix multiplied by the preprocessed spectral image (after `Offset_opt` was subtracted) to yield this color managed image.
+
+The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifier (like CV_32FC1). Currently, the matrix type is always CV_32FC1 so the bitmap data can be assumed as an array of 32-bit floating point numbers.
+
+```
+{
+  "ColorSpace": "<Color space name>",
+  "M_opt": {
+    "cols": <uint>,
+    "rows": <uint>,
+    "cv_type": <uint>,
+    "data": [<float32> array of length (cols x rows)]
+  },
+  "Offset_opt": {
+    "cols": <uint>,
+    "rows": <uint>,
+    "cv_type": <uint>,
+    "data": [<float32> array of length (cols x rows)]
+  }
+}
+```
 
 ## Spectral Tiff
 
