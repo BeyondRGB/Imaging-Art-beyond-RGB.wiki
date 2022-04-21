@@ -80,7 +80,7 @@ The output filename is in the format: `BeyondRGB_SP_<UNIX timestamp>.tiff`
 The JSON data contains four objects:
 - `ColorSpace`: A string of the color space name.
 - `Offset_opt`: A matrix containing the optimized channel offset values that can be subtracted from this image before multiplying by `M_opt` to yield the color managed image.
-- `M_opt`: A matrix that when multiplied by the preprocessed spectral image (after `Offset_opt` was subtracted) yields a linear color managed RGB image.
+- `M_opt`: A matrix that when multiplied by the preprocessed spectral image (after `Offset_opt` was subtracted) yields the color corrected image in the XYZ profile connection space.
 - `M_refl_opt`: A matrix that can be multiplied by this preprocessed spectral image to create the 36 channel spectral reflectance stack.
 
 The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifier (like CV_32FC1). Currently, the matrix type is always CV_32FC1 so the bitmap data can be assumed as an array of 32-bit floating point numbers.
