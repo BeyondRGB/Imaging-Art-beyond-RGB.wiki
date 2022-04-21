@@ -1,4 +1,3 @@
-# Communication API
 Communication between the front end and backend is done using the TCP via local WebSockets. All messages sent are in the JSON format and are structured as defined by our API below.
 
 ## **Requests:** 
