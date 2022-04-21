@@ -51,7 +51,27 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
 }
 ```
 
-## Spectral Tiff
-The spectral tiff is a stack of the preprocessed input channels. Although this image is not calibrated in anyway, the artist tag contains the optimized matrices used to create both the color managed image, and the calibrated 36-channel spectral reflectance stack. Each channel in the spectral reflectance stack represents the reflectance across the entire image for a given wavelength. The wavelengths of those 36-channels are in the range 380-730nm inclusively at 10nm increments.
+## Spectral Image
+The spectral image is a stack of the preprocessed input channels. Although this image is not calibrated in anyway, the artist tag contains the optimized matrices used to create both the color managed image, and the calibrated 36-channel spectral reflectance stack. Each channel in the spectral reflectance stack represents the reflectance across the entire image for a given wavelength. The wavelengths of those 36-channels are in the range 380-730nm inclusively at 10nm increments.
+
+The six channels is not a common format for tiff files. The image is marked as grayscale with five extra unspecified channels. While this image is not intended for use in common viewers, some may be able to show a grayscale image of the first channel (the red channel from the first input image). A potentially better format than what is currently used would be a multi-page tiff, with each channel saved as a separate grayscale image. This format would be preferential because editing tools like GIMP can open each page as a separate layer. Unfortunately this format was not implemented due to a lack of time.
 
 The output filename is in the format: `BeyondRGB_SP_<UNIX timestamp>.tiff`
+
+### TIFF properties
+| Tag             | Value       |
+|-----------------|-------------|
+| Artist (more info below)| Custom JSON data |
+| Width           | Image width |
+| Height         | Image height |
+| SamplesPerPixel | 6           |
+| BitsPerSample   | 16          |
+| RowsPerStrip    | 1           |
+| PhotometricInterpretation | BlackIsZero |
+| ExtraSamples | 5 all Unspecified |
+| PlanarConfiguration | Chunky  |
+| Orientation     | Top Left     |
+| Software     | BTRGB v<X.X.X> |
+| Make (if found in RAW) | Camera make |
+| Model  (if found in RAW) | Camera model |
+
