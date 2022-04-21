@@ -1,15 +1,16 @@
 # Communication API
-Communication between the front end and backend is done using the TCP via local websockets. All messages sent are in the JSON format and are structured as defined by our API below.
+Communication between the front end and backend is done using the TCP via local WebSockets. All messages sent are in the JSON format and are structured as defined by our API below.
 
 ## **Requests:** 
-All requests are sent from the frontend to backend and use the same general structure that includes
+All requests are sent from the frontend to the backend and use the same general structure that includes
   * “RequestId”: the key for connecting a response back to a request
   * “RequestType”: a key for identifying what is being requested 
   * “RequestData”: a json object containing relevant data for each specific request.
 
   <br>The following outlines all Requests built into our system.
 
-* **HalfSizePreview:** requests the loading of a half sized preview of any number of images
+* ### HalfSizePreview:
+    Requests the loading of a half-sized preview of any number of images
     ```
     {
         "RequestID": <int>,
@@ -20,7 +21,8 @@ All requests are sent from the frontend to backend and use the same general stru
     }
     ```
 
-* **Thumbnails:** requests the loading of any number of thumbnail images
+* ### Thumbnails: 
+    Requests the loading of any number of thumbnail images
     ```
     {
         "RequestID": <int>,
@@ -31,7 +33,8 @@ All requests are sent from the frontend to backend and use the same general stru
     }
     ```
 
-* **Process:** request the processing of input images
+* ### Process:
+    Request the processing of input images
     ```
     {
         "RequestType": "Process",
@@ -67,7 +70,8 @@ All requests are sent from the frontend to backend and use the same general stru
         }
     }
     ```
-* **Reports:** request report information on results from a previously processed set of images
+* ### Reports:
+    Request report information on results from a previously processed set of images
     ```
     {
         "RequestID": <int>​,
@@ -78,7 +82,8 @@ All requests are sent from the frontend to backend and use the same general stru
     }
     ```
 
-* **ColorManagedImage:** request the loading of a full sized image created from a previously processed set of images
+* ### ColorManagedImage: 
+    Request the loading of a full-sized image created from a previously processed set of images
     ```
     {
         "RequestID": <int>​,
@@ -89,7 +94,8 @@ All requests are sent from the frontend to backend and use the same general stru
     }
     ```
 
-* **SpectralPicker:** request the estimated spectral reflectance of a group of selected pixels
+* ### SpectralPicker: 
+    Request the estimated spectral reflectance of a group of selected pixels
     ```
     {
         "RequestID": <int>​,
@@ -103,7 +109,7 @@ All requests are sent from the frontend to backend and use the same general stru
     ```
 
 ## Responses: 
-All responces are sent from the backend to frontend and use the same general structure that includes
+All responses are sent from the backend to frontend and use the same general structure that includes
 
   * “RequestId”: the key for connecting the response back to a request
   * “ResponseType”: a key for identifying what type of response it is
@@ -111,7 +117,8 @@ All responces are sent from the backend to frontend and use the same general str
   
 The following outlines all Responses built into our system.
 
-* **ImageBase64:** sends base64 representations of images
+* ### ImageBase64: 
+    Sends base64 representations of images
     ```
     {
         "RequestID": <int>​,
@@ -122,7 +129,8 @@ The following outlines all Responses built into our system.
         }
     }
     ```
-* **ImageBinary:** sends binary representations of images
+* ### ImageBinary:
+    Sends binary representations of images
     ```
     {
         "RequestID": <int>​,
@@ -133,9 +141,10 @@ The following outlines all Responses built into our system.
         }
     }
     ```
-    **NOTE:** This message only informs the frontend to expect binary data and does not acctualy include the binary data. The binary data is sent in a separately. The *public* `send_binary(btrgb::Image*, btrgb::image_quality)` method in `CommunicationsObj` handles this automaticly for the caller.
+    **NOTE:** This message only informs the frontend to expect binary data and does not actually include the binary data. The binary data is sent in separately. The *public* `send_binary(btrgb::Image*, btrgb::image_quality)` method in `CommunicationsObj` handles this automatically for the caller.
 
-* **Progress:** send image processing progress as normalized percentage
+* ### Progress: 
+    Send image processing progress as a normalized percentage
     ```
     {
         "RequestID": <int>​,
@@ -147,7 +156,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **Info:** send general information, primarily used for debugging
+* ### Info: 
+    Send general information, primarily used for debugging
     ```
     {
         "RequestID": <int>​,
@@ -159,7 +169,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **Error:** send error messages. Note: critical errors imply that the sending process have halted and cannot recover.
+* ### Error: 
+    Send error messages. Note: critical errors imply that the sending process has halted and cannot recover.
     ```
     {
         "RequestID": <int>​,
@@ -173,7 +184,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **Process:** I am unsure of what(if any) this is being used for.
+* ### Process: 
+   I am unsure of what(if any) this is being used for.
     ```
     {
         "RequestID": <int>​,
@@ -184,7 +196,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **Reports:** send report processing results.
+* ### Reports: 
+    Send report processing results.
     ```
     {
         "RequestID": <int>​,
@@ -196,7 +209,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **PipelineComponents:** send complete list of image processing components included in current execution of image processing pipeline
+* ### PipelineComponents: 
+    Send a complete list of image processing components included in the current execution of the image processing pipeline
     ```
     {
         "RequestID": <int>​,
@@ -207,7 +221,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **PostCalirbation:** inform frontend that image processing is complete and where the results can be located.
+* ### PostCalirbation: 
+    Inform frontend that image processing is complete and where the results can be located.
     ```
     {
         "RequestID": <int>​,
@@ -218,7 +233,8 @@ The following outlines all Responses built into our system.
     }
     ```
 
-* **SpectralPicker:** send estimated spectral reflectance, in response to a SpectralPicker request
+* ### SpectralPicker: 
+    Send estimated spectral reflectance, in response to a SpectralPicker request
     ```
     {
         "RequestID": <int>​,
