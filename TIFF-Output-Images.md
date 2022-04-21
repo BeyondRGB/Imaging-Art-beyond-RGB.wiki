@@ -113,8 +113,10 @@ The `cv_type` parameter of the matrix objects is the OpenCV matrix type identifi
 
 # Matrix operations
 
+All matrices
+
 ```
-⌈X⌉
-|Y|
-⌊Z⌋
+⌈ X ⌉   ⌈ M_1,1 ... M_1,6 ⌉   ⌈ Ch1 ⌉
+| Y | = | M_2,1 ... M_2,6 | X | ... |
+⌊ Z ⌋   ⌊ M_3,1 ... M_3,6 ⌋   ⌊ Ch6 ⌋
 ```
