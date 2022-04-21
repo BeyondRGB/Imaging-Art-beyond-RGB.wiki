@@ -138,5 +138,5 @@ Since transposing in OpenCV actually copies data, the resulting image matrix nee
 ```
                                                   ⌈ M_1,1 M_2,1 M_3,1 ⌉
 [ X_pcs Y_pcs Z_pcs ] = [ Ch1 Ch2 Ch3 ... ChN ] X |  ...   ...   ...  |
-                                                  ⌊ M_1,6 M_1,6 M_3,6 ⌋   
+                                                  ⌊ M_1,N M_1,N M_3,N ⌋   
 ```
