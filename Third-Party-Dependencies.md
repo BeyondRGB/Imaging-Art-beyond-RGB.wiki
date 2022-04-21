@@ -1,3 +1,6 @@
+# Backend Dependencies
+The following is a list of the open-source libraries that the backend uses. Each of these libraries is installed and managed by [vcpkg](https://vcpkg.io/en/index.html)
+
 * [lcms](https://www.littlecms.com/)
   - DeltaE calculations and some color space conventions
 * [libraw](https://www.libraw.org/docs/API-CXX.html):
