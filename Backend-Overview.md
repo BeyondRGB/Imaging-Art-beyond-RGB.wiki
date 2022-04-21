@@ -1,6 +1,3 @@
-# Backend Design
-
-
 ## ProcessManager
 The `ProcessManager` is responsible for parsing the initial JSON request, identifying what is being requested, and spawning a new thread to run the requested process. This subsystem utilizes a structure that closely resembles the **strategy pattern** and allows for easy addition of new processes to the system. Once the process manager has identified the process being requested, a new instance of that process is created. The `ProcessManager` then **spawns a new Thread** to initialize and run the new process. Every process is initialized by setting both its `CommunicationsObj` and request data JSON. 
 
