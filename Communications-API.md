@@ -114,7 +114,8 @@ All responses are sent from the backend to frontend and use the same general str
   * “ResponseType”: a key for identifying what type of response it is
   * “ResponseData”: a json object containing relevant data for each specific response.
   
-The following outlines all Responses built into our system.
+The following outlines all Responses built into our system.<br>
+**NOTE:** the entirety of the response API is built into the [CommunicationsObj](https://github.com/TristanKnox/Imaging-Art-beyond-RGB/wiki/Backend-Overview#communicationsobj), if one has access to a comms object any one of the responses outlined below can be formated and sent simply by using the appropriate method call.
 
 * ### ImageBase64: 
     Sends base64 representations of images
@@ -179,18 +180,6 @@ The following outlines all Responses built into our system.
             "sender": "<name of sender> ",
             “critical”:<boolean>
 
-        }
-    }
-    ```
-
-* ### Process: 
-   I am unsure of what(if any) this is being used for.
-    ```
-    {
-        "RequestID": <int>​,
-        "ResponseType": "Process",
-        "ResponseData": {
-            "output": <output file path>
         }
     }
     ```
