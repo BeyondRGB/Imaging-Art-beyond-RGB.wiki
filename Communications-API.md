@@ -37,7 +37,7 @@ All requests are sent from the frontend to the backend and use the same general 
     ```
     {
         "RequestType": "Process",
-        "RequestID": 1644011417091,
+        "RequestID": <uniqe ID number>,
         "RequestData": {
         "images": [
             {"art":"<file path>", "white":"<file path>", "dark": "<file path>" },
@@ -45,20 +45,20 @@ All requests are sent from the frontend to the backend and use the same general 
             // An optional “target”:”<file path> can be included in both if the user chooses to include a target image separate from the art 
         ],
         “destinationDirectory”:"<path>",
-        “sharpenString”: “N”,
+        “sharpenString”: <"N", "H", "M", or "L">,
         "targetLocation": {
-            "top": 0.10977143435872826,
-            "left": 0.15603501782610796,
-            "bottom": 0.308251853284104,
-            "right": 0.4105922998563207,
-            "cols": 13,
-            "rows": 10,
-            “size”: 0.4,
-            “whitePatch”: {“row”: 3, “col”: 5},
+            "top": <normalized y position of top of target>,
+            "left": <normalized x position of left side of target>,
+            "bottom": <normalized y postion of bottom of target>,
+            "right": <normalized x position of right side of target>,
+            "cols": <target colum count>,
+            "rows": <target row count>,
+            “size”: <normalized sample size>,
+            “whitePatch”: {“row”: <index>, “col”: <index>},
             "refData": {
                 "name": “<full_path>",
-                "standardObserver": 1931,
-                "illuminants": "D50"
+                "standardObserver": <1931 or 1964>,
+                "illuminants": <"D50", "A", or "D65">>
             },
         },
         // Optional “verificationLocation is only included if user includes a verification target
