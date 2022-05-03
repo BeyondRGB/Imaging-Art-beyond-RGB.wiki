@@ -47,6 +47,7 @@ All requests are sent from the frontend to the backend and use the same general 
         “destinationDirectory”:"<path>",
         “sharpenString”: <"N", "H", "M", or "L">,
         "targetLocation": {
+            //NOTE: positions are normal to the top left corner of image
             "top": <normalized y position of top of target>,
             "left": <normalized x position of left side of target>,
             "bottom": <normalized y postion of bottom of target>,
