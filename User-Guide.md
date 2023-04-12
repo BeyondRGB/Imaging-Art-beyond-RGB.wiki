@@ -1,4 +1,3 @@
-# User Guide
 ### Contents
 <li><a href="#overview">Overview</a></li>
 <li><a href="#exampleImages">Example Images</a></li>
